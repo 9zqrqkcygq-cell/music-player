@@ -1,0 +1,80 @@
+<!DOCTYPE html> 
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Lyrics Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bg"></div>
+  
+  <!-- 曲選択画面 -->
+  <div id="song-select-screen">
+    <div class="library-header">
+      <img id="library-jacket" src="" alt="jacket">
+      <div id="library-song-title"></div>
+      <div id="library-artist-name"></div>
+    </div>
+    
+    <div class="select-header">
+      <div class="playlist-controls">
+        <button id="shuffleBtn" class="control-btn">
+          <span>🔀</span> シャッフル
+        </button>
+        <button id="playAllBtn" class="control-btn primary">
+          <span>▶</span> すべて再生
+        </button>
+      </div>
+    </div>
+    <div id="song-list"></div>
+  </div>
+
+  <!-- プレイヤー画面 -->
+  <div id="player-screen" style="display:none;">
+    <div id="player-header">
+      <button id="backBtn" class="back-button">← ライブラリに戻る</button>
+      
+      <div id="song-info">
+        <img id="jacket" src="" alt="jacket">
+        <div id="song-title"></div>
+        <div id="artist-name"></div>
+      </div>
+    </div>
+
+    <div id="lyrics-container">
+      <div id="lyrics"></div>
+    </div>
+
+    <div id="controls">
+        <div id="timeRow">
+          <span id="currentTime">0:00</span>
+          <span id="remainingTime">-0:00</span>
+        </div>
+
+        <div class="slider-wrap">
+          <input type="range" id="slider" min="0" max="100" step="0.01" value="0">
+          <div class="slider-visual"></div>
+        </div>
+
+        <div id="playerButtons">
+          <button id="prevBtn" class="nav-btn"></button>
+          <button id="playBtn" class="play"></button>
+          <button id="pauseBtn" class="pause" style="display:none"></button>
+          <button id="nextBtn" class="nav-btn"></button>
+        </div>
+
+        <div id="playlist-info">
+          <span id="currentSongIndex"></span>
+          <button id="repeatBtn" class="mode-btn">🔁</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio"></audio>
+
+  <script src="songs-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
